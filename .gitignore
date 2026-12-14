@@ -1,0 +1,19 @@
+# Compiled binaries
+/hitachi-mock
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test / coverage / profiling artifacts
+*.test
+*.out
+*.prof
+coverage.html
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

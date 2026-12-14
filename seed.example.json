@@ -1,0 +1,58 @@
+{
+  "hcp": {
+    "systemName": "hcp.lab.local",
+    "tenants": [
+      {
+        "name": "corp",
+        "description": "Corporate production mirror tenant",
+        "hardQuota": "50.00 TB",
+        "softQuota": 85,
+        "users": [
+          {
+            "username": "svc_backup",
+            "password": "backup_password",
+            "fullName": "Backup Service Account",
+            "roles": ["ADMINISTRATOR", "MONITOR"]
+          }
+        ],
+        "namespaces": [
+          {
+            "name": "compliance",
+            "description": "WORM compliance namespace",
+            "hardQuota": "10.00 TB",
+            "softQuota": 80,
+            "hashScheme": "SHA-256",
+            "enterpriseMode": true,
+            "versioning": true,
+            "searchEnabled": true,
+            "dpl": 2,
+            "retentionClasses": ["7Years", "LegalHold"]
+          }
+        ]
+      }
+    ],
+    "objects": [
+      {
+        "tenant": "corp",
+        "namespace": "compliance",
+        "path": "reports/2026/q4-summary.txt",
+        "content": "Q4 compliance report payload",
+        "contentType": "text/plain",
+        "retention": "A+365d",
+        "metadata": {
+          "default": "<meta><department>Compliance</department><year>2026</year></meta>"
+        }
+      }
+    ]
+  },
+  "hnas": {
+    "clusterName": "hnas-lab-cluster",
+    "apiKeys": [
+      {
+        "name": "ci-automation",
+        "key": "hnas-ci-test-key",
+        "role": "SUPERVISOR"
+      }
+    ]
+  }
+}
